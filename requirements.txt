@@ -1,0 +1,13 @@
+python-dotenv
+langchain
+langchain-openai
+langchain-community
+langchain-qdrant
+langchain-text-splitters
+qdrant-client
+pymupdf
+python-docx
+docx2txt
+pillow
+pytesseract
+pydantic

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 850" width="900" height="850" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="850" fill="#ffffff" />
+
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">RAG Financial Document Verification Pipeline</text>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#334155">
+    <rect x="40" y="52" width="14" height="14" fill="#F1F5F9" stroke="#64748B"/>
+    <text x="60" y="63">Input</text>
+    <rect x="120" y="52" width="14" height="14" fill="#DBEAFE" stroke="#2563EB"/>
+    <text x="140" y="63">Deterministic step</text>
+    <rect x="290" y="52" width="14" height="14" fill="#EDE9FE" stroke="#7C3AED"/>
+    <text x="310" y="63">LLM step</text>
+    <rect x="380" y="52" width="14" height="14" fill="#DCFCE7" stroke="#16A34A"/>
+    <text x="400" y="63">Output</text>
+  </g>
+
+  <!-- Left column: document processing -->
+  <g text-anchor="middle" font-size="14">
+    <!-- 1 -->
+    <rect x="40" y="90" width="260" height="55" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+    <text x="170" y="113" fill="#0f172a" font-weight="600">documents.zip</text>
+    <text x="170" y="132" fill="#475569" font-size="11">bank stmt, tax return, etc.</text>
+
+    <!-- 2 -->
+    <rect x="40" y="180" width="260" height="55" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="170" y="203" fill="#1E3A8A" font-weight="600">Extract ZIP</text>
+    <text x="170" y="222" fill="#1E3A8A" font-size="11">unzipper.py</text>
+
+    <!-- 3 -->
+    <rect x="40" y="270" width="260" height="55" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="170" y="293" fill="#1E3A8A" font-weight="600">Load &amp; OCR text</text>
+    <text x="170" y="312" fill="#1E3A8A" font-size="11">loaders.py &#8226; PDF / DOCX / Image</text>
+
+    <!-- 4 -->
+    <rect x="40" y="360" width="260" height="55" rx="10" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+    <text x="170" y="383" fill="#4C1D95" font-weight="600">Classify Document (LLM)</text>
+    <text x="170" y="402" fill="#4C1D95" font-size="11">classifier.py &#8226; gpt-4.1-mini</text>
+
+    <!-- 5 -->
+    <rect x="40" y="450" width="260" height="55" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="170" y="473" fill="#1E3A8A" font-weight="600">Chunk Text</text>
+    <text x="170" y="492" fill="#1E3A8A" font-size="11">chunker.py &#8226; 1000 / 150 overlap</text>
+
+    <!-- 6 -->
+    <rect x="40" y="540" width="260" height="55" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="170" y="563" fill="#1E3A8A" font-weight="600">Embed &amp; Store Vectors</text>
+    <text x="170" y="582" fill="#1E3A8A" font-size="11">vectorstore.py &#8226; Qdrant + OpenAI embeddings</text>
+  </g>
+
+  <!-- Right column: declaration processing -->
+  <g text-anchor="middle" font-size="14">
+    <!-- 1 -->
+    <rect x="600" y="270" width="260" height="55" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+    <text x="730" y="293" fill="#0f172a" font-weight="600">declaration.txt</text>
+    <text x="730" y="312" fill="#475569" font-size="11">user's financial claims</text>
+
+    <!-- 2 -->
+    <rect x="600" y="360" width="260" height="55" rx="10" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+    <text x="730" y="383" fill="#4C1D95" font-weight="600">Extract Claims (LLM)</text>
+    <text x="730" y="402" fill="#4C1D95" font-size="11">claims.py &#8226; structured output</text>
+  </g>
+
+  <!-- Merge column -->
+  <g text-anchor="middle" font-size="14">
+    <rect x="250" y="640" width="400" height="55" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="450" y="663" fill="#1E3A8A" font-weight="600">Similarity Search — Retrieve Evidence</text>
+    <text x="450" y="682" fill="#1E3A8A" font-size="11">vectorstore.py &#8226; top-k per claim</text>
+
+    <rect x="250" y="720" width="400" height="55" rx="10" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+    <text x="450" y="743" fill="#4C1D95" font-weight="600">Verify Claim vs. Evidence (LLM)</text>
+    <text x="450" y="762" fill="#4C1D95" font-size="11">verifier.py &#8226; gpt-4.1</text>
+
+    <rect x="250" y="800" width="400" height="45" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="450" y="827" fill="#14532D" font-weight="600">Final Verification Report</text>
+  </g>
+
+  <!-- Arrows: left column chain -->
+  <path d="M170,145 L170,180" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+  <path d="M170,235 L170,270" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+  <path d="M170,325 L170,360" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+  <path d="M170,415 L170,450" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+  <path d="M170,505 L170,540" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Arrows: right column chain -->
+  <path d="M730,325 L730,360" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Arrows into merge -->
+  <path d="M170,595 L170,615 L450,615 L450,640" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+  <path d="M730,415 L730,615 L450,615" stroke="#334155" stroke-width="1.75" fill="none"/>
+  <path d="M450,695 L450,720" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+  <path d="M450,775 L450,800" stroke="#334155" stroke-width="1.75" fill="none" marker-end="url(#arrow)"/>
+</svg>
